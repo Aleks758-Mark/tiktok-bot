@@ -50,7 +50,17 @@ async def handle(update: Update, context: ContextTypes.DEFAULT_TYPE):
             )
         await status.delete()
     except Exception:
-        await status.edit_text("Не вдалося скачати. Перевірте посилання або спробуйте пізніше.")
+            print(f"ERROR: {type(e).__name__}: {e}", flush=True)
+
+    try:
+        await status.edit_text(
+            "Не вдалося обробити відео. Спробуйте пізніше."
+        )
+    except Exception as telegram_error:
+        print(
+            f"Telegram ERROR: {type(telegram_error).__name__}: {telegram_error}",
+            flush=True,
+        )
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
